@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=1920"/>
+<title>Muse Home — TV</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; background: radial-gradient(1200px 700px at 20% 0%, #17324a 0%, #0b0f14 55%); color:#e8eef4; font-family: Arial, Helvetica, sans-serif; overflow:hidden; }
+  .wrap { padding:56px 84px; }
+  header { display:flex; justify-content:space-between; align-items:flex-start; }
+  h1 { font-size:54px; margin:0; font-weight:600; letter-spacing:.5px; }
+  .sub { color:#9fb3c8; font-size:26px; margin-top:8px; }
+  #clockbox { text-align:right; }
+  #clock { font-size:96px; font-weight:300; line-height:1; }
+  #date { font-size:28px; color:#9fb3c8; margin-top:6px; }
+  #weather { margin-top:36px; font-size:34px; color:#cfe3f5; }
+  #weather b { font-size:52px; font-weight:600; color:#fff; }
+  .grid { display:grid; grid-template-columns: repeat(4, 1fr); gap:28px; margin-top:48px; }
+  .tile { display:block; text-decoration:none; color:#e8eef4; background:rgba(255,255,255,.06); border:3px solid transparent; border-radius:22px; padding:38px 30px; min-height:190px; outline:none; }
+  .tile .t { font-size:38px; font-weight:600; margin-bottom:10px; }
+  .tile .d { font-size:24px; color:#9fb3c8; line-height:1.35; }
+  .tile:focus, .tile.sel { border-color:#4da3ff; background:rgba(77,163,255,.14); }
+  footer { margin-top:44px; font-size:24px; color:#7d93a8; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Muse Home</h1>
+      <div class="sub">Spencer's TV dashboard — Maryland Heights</div>
+      <div id="weather">Weather loading…</div>
+    </div>
+    <div id="clockbox">
+      <div id="clock">--:--</div>
+      <div id="date"></div>
+    </div>
+  </header>
+
+  <div class="grid" id="grid">
+    <a class="tile" href="https://www.youtube.com/tv"><div class="t">YouTube</div><div class="d">Watch on the TV browser</div></a>
+    <a class="tile" href="https://www.netflix.com"><div class="t">Netflix</div><div class="d">netflix.com</div></a>
+    <a class="tile" href="https://www.primevideo.com"><div class="t">Prime Video</div><div class="d">primevideo.com</div></a>
+    <a class="tile" href="https://open.spotify.com"><div class="t">Spotify</div><div class="d">Music in the browser</div></a>
+    <a class="tile" href="https://www.google.com"><div class="t">Search</div><div class="d">Google</div></a>
+    <a class="tile" href="https://weather.com/weather/today/l/Maryland+Heights+MO"><div class="t">Weather</div><div class="d">Full forecast for home</div></a>
+    <a class="tile" href="https://www.espn.com"><div class="t">Sports</div><div class="d">ESPN scores and news</div></a>
+    <a class="tile" href="https://news.google.com"><div class="t">News</div><div class="d">Top headlines</div></a>
+  </div>
+
+  <footer>Use the remote's arrow keys to pick a tile, OK to open. Muse can open this page for you — just ask.</footer>
+</div>
+<script>
+(function(){
+  function tick(){
+    var n=new Date(), h=n.getHours(), m=n.getMinutes(), ap=h>=12?'PM':'AM'; h=h%12||12;
+    document.getElementById('clock').textContent = h+':'+(m<10?'0':'')+m+' '+ap;
+    document.getElementById('date').textContent = n.toDateString();
+  }
+  tick(); setInterval(tick,1000);
+
+  // Weather for Maryland Heights, MO via Open-Meteo (no key needed)
+  fetch('https://api.open-meteo.com/v1/forecast?latitude=38.7196&longitude=-90.4342&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&temperature_unit=fahrenheit&timezone=America%2FChicago')
+    .then(function(r){return r.json();})
+    .then(function(j){
+      var c=Math.round(j.current.temperature_2m),
+          hi=Math.round(j.daily.temperature_2m_max[0]),
+          lo=Math.round(j.daily.temperature_2m_min[0]);
+      document.getElementById('weather').innerHTML =
+        'Outside now: <b>'+c+'°F</b> &nbsp;·&nbsp; Today '+hi+'° / '+lo+'°';
+    })
+    .catch(function(){ document.getElementById('weather').textContent='Weather unavailable right now'; });
+
+  // D-pad navigation: 4-column grid, arrows move selection, Enter follows the link
+  var tiles=[].slice.call(document.querySelectorAll('.tile')), i=0, COLS=4;
+  function sel(n){ tiles[i].classList.remove('sel'); i=(n+tiles.length)%tiles.length; tiles[i].classList.add('sel'); tiles[i].focus(); }
+  tiles[0].classList.add('sel'); tiles[0].focus();
+  document.addEventListener('keydown', function(e){
+    var k=e.keyCode;
+    if(k===37) sel(i-1);            // Left
+    else if(k===39) sel(i+1);       // Right
+    else if(k===38) sel(i-COLS);    // Up
+    else if(k===40) sel(i+COLS);    // Down
+    else if(k===13){ window.location.href = tiles[i].href; } // Enter/OK
+  });
+})();
+</script>
+</body>
+</html>
