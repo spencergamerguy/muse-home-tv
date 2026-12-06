@@ -22,6 +22,10 @@
   .tile .d { font-size:24px; color:#9fb3c8; line-height:1.35; }
   .tile:focus, .tile.sel { border-color:#4da3ff; background:rgba(77,163,255,.14); }
   footer { margin-top:44px; font-size:24px; color:#7d93a8; }
+  #signin { display:flex; gap:36px; align-items:center; margin-top:44px; background:rgba(255,255,255,.06); border-radius:22px; padding:30px 36px; }
+  #signin img { width:170px; height:170px; background:#fff; border-radius:12px; padding:10px; }
+  #signin .h { font-size:34px; font-weight:600; margin-bottom:8px; }
+  #signin .p { font-size:25px; color:#9fb3c8; line-height:1.4; max-width:1250px; }
 </style>
 </head>
 <body>
@@ -39,7 +43,8 @@
   </header>
 
   <div class="grid" id="grid">
-    <a class="tile" href="https://www.youtube.com/tv"><div class="t">YouTube</div><div class="d">Watch on the TV browser</div></a>
+    <a class="tile" href="https://piped.video"><div class="t">YouTube — Ad-Free</div><div class="d">YouTube through the Piped front-end: no ads, no tracking</div></a>
+    <a class="tile" href="https://www.youtube.com/tv"><div class="t">YouTube (Official)</div><div class="d">youtube.com/tv — backup if the ad-free one is down</div></a>
     <a class="tile" href="https://www.netflix.com"><div class="t">Netflix</div><div class="d">netflix.com</div></a>
     <a class="tile" href="https://www.primevideo.com"><div class="t">Prime Video</div><div class="d">primevideo.com</div></a>
     <a class="tile" href="https://open.spotify.com"><div class="t">Spotify</div><div class="d">Music in the browser</div></a>
@@ -47,6 +52,14 @@
     <a class="tile" href="https://weather.com/weather/today/l/Maryland+Heights+MO"><div class="t">Weather</div><div class="d">Full forecast for home</div></a>
     <a class="tile" href="https://www.espn.com"><div class="t">Sports</div><div class="d">ESPN scores and news</div></a>
     <a class="tile" href="https://news.google.com"><div class="t">News</div><div class="d">Top headlines</div></a>
+  </div>
+
+  <div id="signin">
+    <img alt="QR code to the ad-free YouTube sign-in page" src="https://api.qrserver.com/v1/create-qr-code/?size=170x170&margin=0&data=https%3A%2F%2Fpiped.video%2Flogin"/>
+    <div>
+      <div class="h">Sign in to ad-free YouTube</div>
+      <div class="p">Scan this with your phone to open the Piped sign-in page — create a free account there (just a username and password, no email). Then tell Muse "sign the TV in" and Muse will open the same sign-in on this TV and type the username for you; you only type the password once, and the TV stays signed in. Your subscriptions sync between phone and TV through that account.</div>
+    </div>
   </div>
 
   <footer>Use the remote's arrow keys to pick a tile, OK to open. Muse can open this page for you — just ask.</footer>
